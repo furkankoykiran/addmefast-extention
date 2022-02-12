@@ -15,23 +15,9 @@ function do_twitter_follow(){
 	state = _STATE_WAIT_TO_CLOSE;
 	wait_time = 6;
 
-	var div = document.querySelector('div[data-testid="confirmationSheetConfirm"]');
-	if(!div){
-		div = document.querySelector('div[aria-label^="Takip et @"]');
-	}
-	
-	var tc = '';
-	if(div){
-		tc = div.textContent;
-		if(tc === "Takip et"){
-			div.click();
-		} else {
-			console.log("invalid confirmation sheet")
-		}
-		
-		return true;
-	}
-	
+	var xPathFollow = document.evaluate ('//*[@id="layers"]/div[2]/div/div/div/div/div/div[2]/div[2]/div[2]/div[1]/div/span', document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null);
+	xPathFollow.singleNodeValue.click();
+	wait_time = 6;
 	return false;
 }
 
@@ -40,7 +26,7 @@ var twitter_done = false;
 function do_twitter(){
 	
 	// wait for 5 seconds
-	if(tick_count < 2) { return; }
+	if(tick_count < 5) { return; }
 	
 	if(tick_count > _TIMEOUT_IN_SECS) {
 		// timeout

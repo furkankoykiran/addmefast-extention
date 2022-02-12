@@ -2,20 +2,11 @@ function do_instagram_like(){
 
 	state = _STATE_WAIT_TO_CLOSE;
 	wait_time = 6;
-	
-	var sec = document.querySelector('section.Slqrh');
-	if(!sec) { return; }
-	
-	var btns = sec.querySelectorAll("svg._8-yf5");
-	if(!btns) { return; }
-	
-	for(var i=0; i<btns.length; i++){
-		var svgs = btns[i].querySelectorAll('svg[aria-label="Like"]');
-		if(svgs){
-			btns[i].parentNode.click();
-			break;
-		}
-	}
+
+	var xPathLike = document.evaluate ('//*[@id="react-root"]/section/main/div/div[1]/article/div/div[2]/div/div[2]/section[1]/span[1]/button/div[2]/span/svg', document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null);
+	xPathLike.singleNodeValue.click();
+	wait_time = 6;
+	return false;
 }
 
 function do_instagram_follow(){
@@ -23,18 +14,10 @@ function do_instagram_follow(){
 	state = _STATE_WAIT_TO_CLOSE;
 	wait_time = 6;
 
-	var btns = document.querySelectorAll("button.yZn4P");
-	if(!btns) { return false; }
-	if(btns.length < 1) { return false; }
-
-	for(var i=0; i<btns.length; i++){
-		if(btns[i].textContent == "Takip Et") {
-
-			btns[i].click();
-			console.log("Followed !");
-			break;
-		}
-	}	
+	var xPathFollow = document.evaluate ('//*[@id="react-root"]/section/main/div/header/section/div[1]/div[1]/div/div/div/span/span[1]/button', document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null);
+	xPathFollow.singleNodeValue.click();
+	wait_time = 6;
+	return false;
 }
 
 var instagram_done = false;
@@ -42,7 +25,7 @@ var instagram_done = false;
 function do_instagram(){
 	
 	// wait for 5 seconds
-	if(tick_count < 2) { return; }
+	if(tick_count < 5) { return; }
 	
 	if(tick_count > _TIMEOUT_IN_SECS) {
 		// timeout

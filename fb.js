@@ -2,38 +2,11 @@ function do_fb_like(){
 
 	state = _STATE_WAIT_TO_CLOSE;
 	wait_time = 6;
-	
-	var section = document.querySelector('div[aria-label="like button"]');
-	if(!section) { console.log("section not found !"); return; }
-	
-	//if(section.querySelector("div._5u9t")) { console.log("already liked"); return; }
-	
-	var s = "";
-	var div = section.querySelectorAll('div[data-nt="FB:TEXT4"]');
-	if(!div) { console.log("FB:TEXT4 not found !"); }
-	
-	for(var i=0; i<div.length; i++){
 
-		s = div[i].textContent;
-		if(s === "Like"){
-			
-			// check for class 'div._5u9t' di parent
-			var b = false;
-			var dv = div[i].parentElement;
-			while ((dv) && (dv !== section)) {
-			
-				if(dv.className.indexOf("_5u9t") !== -1){
-					b = true;
-					break;
-				}
-				
-				dv = dv.parentElement;
-			}
-			
-			if(!b) { div[i].click(); } else { console.log("already liked!"); }
-			return;
-		}
-	}
+	var xPathLike = document.evaluate ('//*[@id="u_0_1p_FN"]', document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null);
+	xPathLike.singleNodeValue.click();
+	wait_time = 6;
+	return false;
 }
 
 function do_fb_post_like(){
@@ -41,12 +14,10 @@ function do_fb_post_like(){
 	state = _STATE_WAIT_TO_CLOSE;
 	wait_time = 6;
 
-	var div = document.querySelector('div[aria-label="Remove Like"]');
-	if(div) { return; }
-	
-	var div = document.querySelector('div[aria-label="Like"]');
-	if(!div) { return; }
-	div.click();
+	var xPathPostLike = document.evaluate ('//*[@id="mount_0_0_f/"]/div/div[1]/div/div[3]/div/div/div[1]/div[1]/div/div/div/div/div/div/div/div/div/div/div/div/div/div[2]/div/div[4]/div/div/div[1]/div/div[2]/div/div[1]/div[1]', document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null);
+	xPathPostLike.singleNodeValue.click();
+	wait_time = 6;
+	return false;
 }
 
 var facebook_done = false;
@@ -54,7 +25,7 @@ var facebook_done = false;
 function do_facebook(){
 	
 	// wait for 5 seconds
-	if(tick_count < 2) { return; }
+	if(tick_count < 5) { return; }
 	
 	if(tick_count > _TIMEOUT_IN_SECS) {
 		// timeout
