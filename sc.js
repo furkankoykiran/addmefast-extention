@@ -2,15 +2,11 @@ function do_sc_like(){
 
 	state = _STATE_WAIT_TO_CLOSE;
 	wait_time = 6;
-	
-	var div = document.querySelector('button.sc-button-like');
-	if(!div) { 
-		console.log("like button not found !");
-		return; 
-	}
-	
-	div.click();
-	
+
+	var xPathLike = document.evaluate ('//*[@id="content"]/div/div[3]/div[1]/div/div[1]/div/div/div[2]/div/div/button[1]', document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null);
+	xPathLike.singleNodeValue.click();
+	wait_time = 6;
+	return false;
 }
 
 function do_sc_follow(){
@@ -18,13 +14,10 @@ function do_sc_follow(){
 	state = _STATE_WAIT_TO_CLOSE;
 	wait_time = 6;
 
-	var div = document.querySelector('button.sc-button-follow');
-	if(!div) { 
-		console.log("follow button not found !");
-		return; 
-	}
-	
-	div.click();
+	var xPathFollow = document.evaluate ('//*[@id="content"]/div/div[3]/div/div[2]/div/button[1]', document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null);
+	xPathFollow.singleNodeValue.click();
+	wait_time = 6;
+	return false;
 }
 
 var soundcloud_done = false;
@@ -32,7 +25,7 @@ var soundcloud_done = false;
 function do_soundcloud(){
 	
 	// wait for 5 seconds
-	if(tick_count < 2) { return; }
+	if(tick_count < 5) { return; }
 	
 	if(tick_count > _TIMEOUT_IN_SECS) {
 		// timeout

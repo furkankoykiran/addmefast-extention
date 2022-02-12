@@ -2,13 +2,11 @@ function do_yt_like(){
 
 	state = _STATE_WAIT_TO_CLOSE;
 	wait_time = 6;
-	
-	btn = document.evaluate('//*[@id="button"]');
-	if(btn){
-		btn.click();	
-	} else {
-		console.log("like button not found !");
-	}
+
+	var xPathLike = document.evaluate ('//*[@id="button"]', document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null);
+	xPathLike.singleNodeValue.click();
+	wait_time = 6;
+	return false;
 }
 
 function do_yt_sub(){
@@ -16,19 +14,10 @@ function do_yt_sub(){
 	state = _STATE_WAIT_TO_CLOSE;
 	wait_time = 6;
 
-	var buttons = document.querySelectorAll('.ytd-subscribe-button-renderer');
-	if((!buttons) || (buttons.length < 1)){ 
-		console.log("No Subscribe button found :()");
-		return; 
-	}
-	
-	for(var i=0; i<buttons.length; i++){
- 		var s = buttons[i].textContent;
- 		if (s==='Subscribe'){
-			buttons[i].click();
-			break;
- 		}
-	}
+	var xPathSub = document.evaluate ('//*[@id="subscribe-button"]/ytd-subscribe-button-renderer/tp-yt-paper-button', document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null);
+	xPathSub.singleNodeValue.click();
+	wait_time = 6;
+	return false;
 }
 
 var youtube_done = false;
@@ -36,7 +25,7 @@ var youtube_done = false;
 function do_youtube(){
 	
 	// wait for 5 seconds
-	if(tick_count < 2) { return; }
+	if(tick_count < 5) { return; }
 	
 	if(tick_count > _TIMEOUT_IN_SECS) {
 		// timeout

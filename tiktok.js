@@ -3,19 +3,9 @@ function do_tiktok_like(){
 	state = _STATE_WAIT_TO_CLOSE;
 	wait_time = 6;
 
-	// engagement-icon-v23
-	var div = document.querySelectorAll('div.engagement-icon-v23');
-	if((!div) || (div.length < 1)){
-		div = document.querySelectorAll('span[data-e2e="like-icon"');
-	}
-	
-	if ((div) && (div.length > 0)){
-		console.log("Clicked !");
-		//div[0].click();
-		click(div[0]);
-		return true;
-	}
-	
+	var xPathLike = document.evaluate ('//*[@id="app"]/div[2]/div[2]/div[1]/div[1]/div/div[2]/div[2]/button[1]/span', document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null);
+	xPathLike.singleNodeValue.click();
+	wait_time = 6;
 	return false;
 }
 
@@ -24,28 +14,18 @@ function do_tiktok_follow(){
 	state = _STATE_WAIT_TO_CLOSE;
 	wait_time = 6;
 
-	// button tuşu birden fazla olduğu için çalışmadı çözmek için eşsiz olan follow-button'u seçtirdim
-	var btns = document.querySelectorAll('button[data-e2e="follow-button"');//document.getElementsByTagName("button");
-	if(!btns) { return false; }
-	if(btns.length < 1) { return false; }
-
-	//btns[0].click();
-	for(var i=0; i<btns.length; i++){
-		if(btns[i].textContent == "Follow") {
-
-			//btns[i].click();
-			click(btns[i]);
-			return true;
-		}
-	}	
-}
+	var xPathFollow = document.evaluate ('//*[@id="app"]/div[2]/div[2]/div/div[1]/div[1]/div[2]/div/div[1]/button', document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null);
+	xPathFollow.singleNodeValue.click();
+	wait_time = 6;
+	return false;
+}	
 
 var tiktok_done = false;
 
 function do_tiktok(){
 	
 	// wait for 5 seconds
-	if(tick_count < 2) { return; }
+	if(tick_count < 5) { return; }
 	
 	if(tick_count > _TIMEOUT_IN_SECS) {
 		// timeout
@@ -57,13 +37,13 @@ function do_tiktok(){
 	tiktok_done = true;
 	console.log("config.actionType = "+config.actionType);
 	
-	if (config.actionType === _ACTION_TYPE_TIKTOK_LIKE) {
+	if (config.actionType === _ACTION_TYPE_TWITTER_LIKE) {
 		
 		do_tiktok_like();
 		return;
 	}
 	
-	if (config.actionType === _ACTION_TYPE_TIKTOK_FOLLOW) {
+	if (config.actionType === _ACTION_TYPE_TWITTER_FOLLOW) {
 		do_tiktok_follow();
 		return;
 	}
