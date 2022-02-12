@@ -3,7 +3,7 @@ function do_yt_like(){
 	state = _STATE_WAIT_TO_CLOSE;
 	wait_time = 6;
 
-	var xPathLike = document.evaluate ('//*[@id="button"]', document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null);
+	var xPathLike = document.evaluate ('//*[@id="top-level-buttons-computed"]/ytd-toggle-button-renderer[1]/a', document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null);
 	xPathLike.singleNodeValue.click();
 	wait_time = 6;
 	return false;
