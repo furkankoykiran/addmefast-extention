@@ -14,7 +14,7 @@ function do_fb_post_like(){
 	state = _STATE_WAIT_TO_CLOSE;
 	wait_time = 6;
 
-	var xPathPostLike = document.evaluate ('//*[@id="mount_0_0_f/"]/div/div[1]/div/div[3]/div/div/div[1]/div[1]/div/div/div/div/div/div/div/div/div/div/div/div/div/div[2]/div/div[4]/div/div/div[1]/div/div[2]/div/div[1]/div[1]', document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null);
+	var xPathPostLike = document.evaluate ('//*[@id="mount_0_0_RQ"]/div/div[1]/div/div[3]/div/div/div[1]/div[1]/div/div/div/div/div/div/div/div/div/div/div/div/div/div[2]/div/div[4]/div/div/div[1]/div/div[2]/div/div[1]/div[1]', document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null);
 	xPathPostLike.singleNodeValue.click();
 	wait_time = 6;
 	return false;
