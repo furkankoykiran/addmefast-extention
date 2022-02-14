@@ -3,7 +3,7 @@ function do_instagram_like(){
 	state = _STATE_WAIT_TO_CLOSE;
 	wait_time = 6;
 
-	var xPathLike = document.evaluate ('//*[@id="react-root"]/section/main/div/div[1]/article/div/div[2]/div/div[2]/section[1]/span[1]/button/div[2]/span/svg', document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null);
+	var xPathLike = document.evaluate ('//*[@id="react-root"]/section/main/div/div[1]/article/div/div[2]/div/div[2]/section[1]/span[1]/button', document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null);
 	xPathLike.singleNodeValue.click();
 	wait_time = 6;
 	return false;
